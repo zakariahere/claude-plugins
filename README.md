@@ -8,6 +8,7 @@ Marketplace for Claude plugins created or imported by [zakariahere](https://gith
 
 | Plugin | Version | Category | Description |
 |--------|---------|----------|-------------|
+| [adk4s](#adk4s) | 0.1.0 | development | Build AI agents in Scala with adk4s, a port of Google's ADK to Cats Effect and fs2 |
 | [mcpascli](#mcpascli) | 1.0.0 | mcp | Turn any MCP server into a Claude skill — run all server tools via mcp2cli from natural language |
 | [pactjunitplugin](#pactjunitplugin) | 1.0.0 | development | Pact JUnit contract test generator for Java |
 | [tutorial-video](#tutorial-video) | 0.2.0 | media | Narrated tutorial videos and YouTube playlists with a cloned voice, screen takes and HyperFrames |
@@ -15,6 +16,32 @@ Marketplace for Claude plugins created or imported by [zakariahere](https://gith
 ---
 
 ## Plugin Details
+
+### adk4s
+
+> Build AI agents in Scala with [adk4s](https://github.com/zakariahere/adk4s), a community port of Google's Agent Development Kit for Java to Cats Effect 3 and fs2. Claude learns the real API (agents as case classes, `IO` and `fs2.Stream`, OpenAI-compatible and Claude models, MCP toolsets, otel4s tracing) instead of recalling ADK for Java or Python.
+
+- **Author:** zakariahere
+- **License:** Apache-2.0
+- **Repository:** https://github.com/zakariahere/adk4s-plugin (installed from its `plugins/adk4s` folder)
+- **Tags:** `scala` · `adk` · `ai-agents` · `cats-effect` · `fs2` · `mcp` · `opentelemetry`
+
+> **Unofficial.** adk4s and this plugin are not affiliated with or endorsed by Google.
+
+#### Requirements
+
+adk4s is not on Maven Central yet. Publish it locally once: `git clone https://github.com/zakariahere/adk4s && cd adk4s && sbt +publishLocal`.
+
+#### Skills and agents
+
+| Component | Description |
+|-----------|-------------|
+| `/adk4s` | The API skill: rules that recall gets wrong, and eight references whose examples compile and run on Scala 3 and 2.13 |
+| `/adk4s:new-agent` | Scaffold a tested sbt project: typed tools, scripted-model tests, a console chat on any OpenAI-compatible model |
+| `adk4s-reviewer` | Read-only review of adk4s code: agent tools without a model, unbounded loops, missing template keys, secrets, blocking in `IO` |
+| Hooks | Warn (never block) on ADK for Java APIs, model-name strings, API keys in code, `LoopAgent` without `maxIterations`, `unsafeRunSync` |
+
+---
 
 ### mcpascli
 
